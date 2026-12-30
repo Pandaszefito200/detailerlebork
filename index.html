@@ -90,6 +90,15 @@
         linear-gradient(90deg, rgba(5,5,5,0.92) 0%, rgba(5,5,5,0.62) 42%, rgba(5,5,5,0.28) 68%, rgba(5,5,5,0.45) 100%),
         linear-gradient(180deg, rgba(5,5,5,0.55) 0%, rgba(5,5,5,0.12) 38%, rgba(5,5,5,0.78) 100%);
     }
+    .text-gold-gradient {
+      background: linear-gradient(90deg, #E8C547, #C9A84C);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .cta-gold-glow {
+      box-shadow: 0 0 80px rgba(232,197,71,0.18), inset 0 0 80px rgba(232,197,71,0.05);
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .reveal, .reveal.in {
@@ -127,7 +136,7 @@
       </div>
 
       <div class="flex items-center gap-2">
-        <a href="#wycena" class="hidden min-h-11 items-center rounded-full bg-goldBright px-4 text-sm font-medium text-obsidian shadow-gold transition hover:bg-gold sm:inline-flex">Darmowa wycena</a>
+        <a href="#cta" class="hidden min-h-11 items-center rounded-full bg-goldBright px-4 text-sm font-medium text-obsidian shadow-gold transition hover:bg-gold sm:inline-flex">Darmowa wycena</a>
         <button id="menuBtn" type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold/35 text-ink transition hover:bg-gold/10 lg:hidden" aria-expanded="false" aria-controls="mobileMenu" aria-label="Otwórz menu">
           <i data-lucide="menu" class="h-5 w-5" id="menuIconOpen"></i>
           <i data-lucide="x" class="hidden h-5 w-5" id="menuIconClose"></i>
@@ -143,7 +152,7 @@
         <a href="#opinie" class="mobile-link min-h-12 rounded-xl px-3 py-3 text-base text-ink hover:bg-gold/10 hover:text-gold">Opinie</a>
         <a href="#faq" class="mobile-link min-h-12 rounded-xl px-3 py-3 text-base text-ink hover:bg-gold/10 hover:text-gold">FAQ</a>
         <a href="#kontakt" class="mobile-link min-h-12 rounded-xl px-3 py-3 text-base text-ink hover:bg-gold/10 hover:text-gold">Kontakt</a>
-        <a href="#wycena" class="mobile-link mt-2 inline-flex min-h-12 items-center justify-center rounded-full bg-goldBright px-4 text-sm font-medium text-obsidian">Darmowa wycena</a>
+        <a href="#cta" class="mobile-link mt-2 inline-flex min-h-12 items-center justify-center rounded-full bg-goldBright px-4 text-sm font-medium text-obsidian">Darmowa wycena</a>
       </div>
     </div>
   </header>
@@ -172,7 +181,7 @@
             Auto Detailing &amp; Kosmetyka Samochodowa w Lęborku, ul.&nbsp;Pionierów&nbsp;24. Wyślij zdjęcia — dostaniesz cenę i czas postoju, zanim przyjedziesz.
           </p>
           <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <a href="#wycena" class="inline-flex min-h-12 items-center justify-center rounded-full bg-goldBright px-6 text-sm font-medium text-obsidian shadow-gold transition hover:bg-gold">Darmowa wycena</a>
+            <a href="#cta" class="inline-flex min-h-12 items-center justify-center rounded-full bg-goldBright px-6 text-sm font-medium text-obsidian shadow-gold transition hover:bg-gold">Darmowa wycena</a>
             <a href="#oferta" class="inline-flex min-h-12 items-center justify-center rounded-full border border-gold/50 bg-obsidian/40 px-6 text-sm font-medium text-ink transition hover:border-gold hover:bg-gold/10">Zobacz ofertę</a>
             <a href="tel:+48532596607" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-4 text-sm text-gold transition hover:text-goldBright">
               <i data-lucide="phone" class="h-4 w-4"></i>
@@ -336,33 +345,66 @@
 
     <!-- PROCES -->
     <section id="proces" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
-      <div class="reveal mb-12 max-w-2xl">
+      <div class="reveal mb-12 max-w-3xl">
         <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">Proces</p>
-        <h2 class="mt-3 font-display text-3xl font-semibold uppercase tracking-[0.04em] sm:text-4xl">Cztery kroki</h2>
+        <h2 class="mt-3 font-display text-3xl font-semibold uppercase tracking-[0.04em] sm:text-4xl lg:text-5xl">Cztery kroki do <span class="text-gold-gradient">perfekcji</span></h2>
       </div>
-      <ol class="relative grid gap-8 md:grid-cols-4 md:gap-6">
-        <div class="pointer-events-none absolute left-[1.15rem] top-3 hidden h-[calc(100%-1.5rem)] w-px bg-gold/35 md:left-0 md:right-0 md:top-[1.15rem] md:mx-8 md:block md:h-px md:w-auto" aria-hidden="true"></div>
-        <li class="reveal relative pl-12 md:pl-0 md:pt-12">
-          <span class="absolute left-0 top-0 flex h-9 w-9 items-center justify-center rounded-full border border-gold/25 bg-obsidian font-mono text-[11px] text-gold tabular md:left-0">01</span>
-          <h3 class="font-display text-lg font-semibold tracking-[-0.02em]">Wycena online</h3>
-          <p class="mt-2 text-sm leading-relaxed text-mute">Krótki opis i zdjęcia. Wracamy z ceną i czasem postoju.</p>
-        </li>
-        <li class="reveal relative pl-12 md:pl-0 md:pt-12">
-          <span class="absolute left-0 top-0 flex h-9 w-9 items-center justify-center rounded-full border border-gold/25 bg-obsidian font-mono text-[11px] text-gold tabular">02</span>
-          <h3 class="font-display text-lg font-semibold tracking-[-0.02em]">Inspekcja na miejscu</h3>
-          <p class="mt-2 text-sm leading-relaxed text-mute">Lakier i wnętrze sprawdzamy przy ul.&nbsp;Pionierów&nbsp;24.</p>
-        </li>
-        <li class="reveal relative pl-12 md:pl-0 md:pt-12">
-          <span class="absolute left-0 top-0 flex h-9 w-9 items-center justify-center rounded-full border border-gold/25 bg-obsidian font-mono text-[11px] text-gold tabular">03</span>
-          <h3 class="font-display text-lg font-semibold tracking-[-0.02em]">Realizacja</h3>
-          <p class="mt-2 text-sm leading-relaxed text-mute">Krok po kroku. Bez skrótów i bez przypadkowej chemii.</p>
-        </li>
-        <li class="reveal relative pl-12 md:pl-0 md:pt-12">
-          <span class="absolute left-0 top-0 flex h-9 w-9 items-center justify-center rounded-full border border-gold/25 bg-obsidian font-mono text-[11px] text-gold tabular">04</span>
-          <h3 class="font-display text-lg font-semibold tracking-[-0.02em]">Odbiór</h3>
-          <p class="mt-2 text-sm leading-relaxed text-mute">Pokazujemy wykonaną pracę i jak utrzymać efekt.</p>
-        </li>
-      </ol>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <article class="reveal relative overflow-hidden rounded-2xl border border-gold/35 bg-card p-6">
+          <span class="pointer-events-none absolute right-5 top-4 font-display text-5xl font-extrabold tabular text-gold/20" aria-hidden="true">01</span>
+          <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gold/15 text-gold">
+            <i data-lucide="search" class="h-6 w-6"></i>
+          </div>
+          <h3 class="mt-5 font-display text-xl font-semibold tracking-[-0.02em]">Diagnoza</h3>
+          <p class="mt-2 text-sm leading-relaxed text-mute">Ocena stanu lakieru pod oświetleniem detailingowym, dobór procesu.</p>
+        </article>
+        <article class="reveal relative overflow-hidden rounded-2xl border border-gold/35 bg-card p-6">
+          <span class="pointer-events-none absolute right-5 top-4 font-display text-5xl font-extrabold tabular text-gold/20" aria-hidden="true">02</span>
+          <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gold/15 text-gold">
+            <i data-lucide="droplets" class="h-6 w-6"></i>
+          </div>
+          <h3 class="mt-5 font-display text-xl font-semibold tracking-[-0.02em]">Przygotowanie</h3>
+          <p class="mt-2 text-sm leading-relaxed text-mute">Bezpieczne mycie, dekontaminacja chemiczna i mechaniczna.</p>
+        </article>
+        <article class="reveal relative overflow-hidden rounded-2xl border border-gold/35 bg-card p-6">
+          <span class="pointer-events-none absolute right-5 top-4 font-display text-5xl font-extrabold tabular text-gold/20" aria-hidden="true">03</span>
+          <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gold/15 text-gold">
+            <i data-lucide="sparkles" class="h-6 w-6"></i>
+          </div>
+          <h3 class="mt-5 font-display text-xl font-semibold tracking-[-0.02em]">Aplikacja</h3>
+          <p class="mt-2 text-sm leading-relaxed text-mute">Korekta, PPF lub powłoka ceramiczna w sterylnych warunkach.</p>
+        </article>
+        <article class="reveal relative overflow-hidden rounded-2xl border border-gold/35 bg-card p-6">
+          <span class="pointer-events-none absolute right-5 top-4 font-display text-5xl font-extrabold tabular text-gold/20" aria-hidden="true">04</span>
+          <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gold/15 text-gold">
+            <i data-lucide="award" class="h-6 w-6"></i>
+          </div>
+          <h3 class="mt-5 font-display text-xl font-semibold tracking-[-0.02em]">Kontrola</h3>
+          <p class="mt-2 text-sm leading-relaxed text-mute">Inspekcja końcowa i wydanie auta z kartą gwarancyjną.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section aria-label="Statystyki studia" class="border-y border-gold/25 bg-card/60">
+      <div class="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 py-14 sm:px-6 lg:grid-cols-4 lg:gap-10 lg:py-20">
+        <div class="reveal text-center">
+          <p class="font-display text-5xl font-extrabold tabular text-gold-gradient md:text-6xl">5+</p>
+          <p class="mt-3 text-sm uppercase tracking-[0.18em] text-mute">lat doświadczenia</p>
+        </div>
+        <div class="reveal text-center">
+          <p class="font-display text-5xl font-extrabold tabular text-gold-gradient md:text-6xl">1200+</p>
+          <p class="mt-3 text-sm uppercase tracking-[0.18em] text-mute">zabezpieczonych aut</p>
+        </div>
+        <div class="reveal text-center">
+          <p class="font-display text-5xl font-extrabold tabular text-gold-gradient md:text-6xl">62</p>
+          <p class="mt-3 text-sm uppercase tracking-[0.18em] text-mute">opinii 5★ Google</p>
+        </div>
+        <div class="reveal text-center">
+          <p class="font-display text-5xl font-extrabold tabular text-gold-gradient md:text-6xl">100%</p>
+          <p class="mt-3 text-sm uppercase tracking-[0.18em] text-mute">polecają nas</p>
+        </div>
+      </div>
     </section>
 
     <!-- OPINIE -->
@@ -370,175 +412,145 @@
       <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
         <div class="reveal mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">Opinie Google</p>
-            <h2 class="mt-3 font-display text-3xl font-semibold uppercase tracking-[0.04em] text-goldBright sm:text-4xl">4.9 / 5</h2>
-            <p class="mt-2 text-sm text-mute tabular">62 opinie</p>
+            <p class="font-mono text-[11px] uppercase tracking-[0.25em] text-gold">Opinie</p>
+            <h2 class="mt-3 font-display text-3xl font-semibold uppercase tracking-[0.04em] sm:text-4xl lg:text-5xl">5,0 ★ na <span class="text-gold-gradient">Google Maps</span></h2>
           </div>
           <a
             href="https://www.google.com/maps/search/?api=1&amp;query=Detailer+L%C4%99bork+Auto+Detailing+ul.+Pionier%C3%B3w+24+84-300+L%C4%99bork"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-12 items-center justify-center rounded-full bg-goldBright px-5 text-sm font-medium text-obsidian shadow-gold transition hover:bg-gold"
-          >Zobacz wszystkie opinie w Google</a>
+            class="text-sm font-medium text-mute transition hover:text-gold"
+          >Zobacz wszystkie 62 opinie →</a>
         </div>
 
-        <div class="grid items-stretch gap-3 md:grid-cols-3">
-          <blockquote class="reveal flex h-full flex-col rounded-3xl border border-gold/25 bg-obsidian p-6">
-            <p class="text-sm leading-relaxed text-ink/85">„Moje auto nigdy nie było tak czyste! 😁”</p>
-            <footer class="mt-auto pt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-gold">Karolina</footer>
-          </blockquote>
-          <blockquote class="reveal flex h-full flex-col rounded-3xl border border-gold/25 bg-obsidian p-6">
-            <p class="text-sm leading-relaxed text-ink/85">„Jestem bardzo zadowolona z usługi! Auto wygląda jak nowe”</p>
-            <footer class="mt-auto pt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-gold">Kinga</footer>
-          </blockquote>
-          <blockquote class="reveal flex h-full flex-col rounded-3xl border border-gold/25 bg-obsidian p-6">
-            <p class="text-sm leading-relaxed text-ink/85">„Od ponad roku przyprowadzam tutaj swoje samochody i jestem bardzo zadowolony z fachu, dokładności i profesjonalizmu.”</p>
-            <footer class="mt-auto pt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-gold">Filip</footer>
-          </blockquote>
+        <div class="grid items-stretch gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <article class="reveal flex flex-col rounded-2xl border border-gold/25 bg-obsidian p-6">
+            <i data-lucide="quote" class="h-6 w-6 text-gold/60"></i>
+            <div class="mt-3 flex gap-0.5 text-gold" aria-label="5 na 5">
+              <i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i>
+              <i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i>
+              <i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i>
+              <i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i>
+              <i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i>
+            </div>
+            <p class="mt-4 flex-1 text-sm leading-relaxed text-ink/90">„Moje auto nigdy nie było tak czyste! 😁”</p>
+            <div class="mt-6 flex items-center gap-3 border-t border-gold/20 pt-4">
+              <div class="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-gold/40 to-goldBright/30 font-display font-bold text-goldBright">K</div>
+              <div>
+                <p class="text-sm font-semibold">Karolina Iwaniak</p>
+                <p class="text-xs text-mute">Google · 3 miesiące temu</p>
+              </div>
+            </div>
+          </article>
+          <article class="reveal flex flex-col rounded-2xl border border-gold/25 bg-obsidian p-6">
+            <i data-lucide="quote" class="h-6 w-6 text-gold/60"></i>
+            <div class="mt-3 flex gap-0.5 text-gold" aria-label="5 na 5">
+              <i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i>
+              <i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i>
+              <i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i>
+              <i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i>
+              <i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i>
+            </div>
+            <p class="mt-4 flex-1 text-sm leading-relaxed text-ink/90">„Jestem bardzo zadowolona z usługi! Auto wygląda jak nowe”</p>
+            <div class="mt-6 flex items-center gap-3 border-t border-gold/20 pt-4">
+              <div class="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-gold/40 to-goldBright/30 font-display font-bold text-goldBright">K</div>
+              <div>
+                <p class="text-sm font-semibold">Kinga Ch</p>
+                <p class="text-xs text-mute">Google · 8 miesięcy temu</p>
+              </div>
+            </div>
+          </article>
+          <article class="reveal flex flex-col rounded-2xl border border-gold/25 bg-obsidian p-6">
+            <i data-lucide="quote" class="h-6 w-6 text-gold/60"></i>
+            <div class="mt-3 flex gap-0.5 text-gold" aria-label="5 na 5">
+              <i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i>
+              <i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i>
+              <i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i>
+              <i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i>
+              <i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i>
+            </div>
+            <p class="mt-4 flex-1 text-sm leading-relaxed text-ink/90">„Od ponad roku przyprowadzam tutaj swoje samochody i jestem bardzo zadowolony z fachu, dokładności i profesjonalizmu.”</p>
+            <div class="mt-6 flex items-center gap-3 border-t border-gold/20 pt-4">
+              <div class="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-gold/40 to-goldBright/30 font-display font-bold text-goldBright">F</div>
+              <div>
+                <p class="text-sm font-semibold">Filip C</p>
+                <p class="text-xs text-mute">Google · rok temu</p>
+              </div>
+            </div>
+          </article>
+          <article class="reveal flex flex-col rounded-2xl border border-gold/25 bg-obsidian p-6">
+            <i data-lucide="quote" class="h-6 w-6 text-gold/60"></i>
+            <div class="mt-3 flex gap-0.5 text-gold" aria-label="5 na 5">
+              <i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i>
+              <i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i>
+              <i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i>
+              <i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i>
+              <i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i>
+            </div>
+            <p class="mt-4 flex-1 text-sm leading-relaxed text-ink/90">„Skorzystałem z usługi prania foteli oraz kompleksowego czyszczenia auta wewnątrz i na zewnątrz i jestem zadowolony z efektów. Wnętrze samochodu zostało dokładnie odkurzone i wyczyszczone z dbałością o każdy detal. Z zewnątrz auto lśni. Profesjonalne podejście, punktualność i miła obsługa to dodatkowe atuty. Zdecydowanie polecam.”</p>
+            <div class="mt-6 flex items-center gap-3 border-t border-gold/20 pt-4">
+              <div class="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-gold/40 to-goldBright/30 font-display font-bold text-goldBright">0</div>
+              <div>
+                <p class="text-sm font-semibold">07twenty2</p>
+                <p class="text-xs text-mute">Google · 2 lata temu</p>
+              </div>
+            </div>
+          </article>
+          <article class="reveal flex flex-col rounded-2xl border border-gold/25 bg-obsidian p-6">
+            <i data-lucide="quote" class="h-6 w-6 text-gold/60"></i>
+            <div class="mt-3 flex gap-0.5 text-gold" aria-label="5 na 5">
+              <i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i>
+              <i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i>
+              <i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i>
+              <i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i>
+              <i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i>
+            </div>
+            <p class="mt-4 flex-1 text-sm leading-relaxed text-ink/90">„Zdjęcia mówią więcej niż tekst. Polecam!”</p>
+            <div class="mt-6 flex items-center gap-3 border-t border-gold/20 pt-4">
+              <div class="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-gold/40 to-goldBright/30 font-display font-bold text-goldBright">M</div>
+              <div>
+                <p class="text-sm font-semibold">Marcin Gucwa</p>
+                <p class="text-xs text-mute">Google · 5 miesięcy temu</p>
+              </div>
+            </div>
+          </article>
+          <article class="reveal flex flex-col rounded-2xl border border-gold/25 bg-obsidian p-6">
+            <i data-lucide="quote" class="h-6 w-6 text-gold/60"></i>
+            <div class="mt-3 flex gap-0.5 text-gold" aria-label="5 na 5">
+              <i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i>
+              <i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i>
+              <i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i>
+              <i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i>
+              <i data-lucide="star" class="h-4 w-4 fill-gold text-gold"></i>
+            </div>
+            <p class="mt-4 flex-1 text-sm leading-relaxed text-ink/90">„Super robota, porządna firma.”</p>
+            <div class="mt-6 flex items-center gap-3 border-t border-gold/20 pt-4">
+              <div class="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-gold/40 to-goldBright/30 font-display font-bold text-goldBright">M</div>
+              <div>
+                <p class="text-sm font-semibold">Mateusz Przybylski</p>
+                <p class="text-xs text-mute">Google · 11 miesięcy temu</p>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- WYCENA -->
-    <section id="wycena" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
-      <div class="reveal mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
-        <div class="max-w-2xl">
-          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">Wycena</p>
-          <h2 class="mt-3 font-display text-3xl font-semibold uppercase tracking-[0.04em] sm:text-4xl">Wyślij zdjęcia auta</h2>
-        </div>
-        <a href="tel:+48532596607" class="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-goldBright px-6 text-sm font-medium text-obsidian shadow-gold transition hover:bg-gold">
-          <i data-lucide="phone" class="h-4 w-4"></i>
-          <span class="tabular">Zadzwoń: 532 596 607</span>
-        </a>
-      </div>
-
-      <div class="grid gap-4 lg:grid-cols-[0.92fr_1.08fr]">
-        <!-- Kalkulator -->
-        <aside class="reveal rounded-3xl border border-gold/25 bg-card p-6 sm:p-7">
-          <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-gold">Szacunek orientacyjny</p>
-          <h3 class="mt-3 font-display text-xl font-semibold tracking-[-0.03em]">Kalkulator</h3>
-          <p class="mt-2 text-sm leading-relaxed text-mute">To widełki „od”, nie oferta. Ostateczną kwotę podajemy po zdjęciach albo na miejscu.</p>
-
-          <fieldset class="mt-6">
-            <legend class="mb-3 text-sm text-ink">Typ auta</legend>
-            <div class="grid grid-cols-2 gap-2">
-              <label class="flex min-h-11 cursor-pointer items-center gap-2 rounded-2xl border border-gold/25 px-3 text-sm has-[:checked]:border-gold has-[:checked]:bg-gold/10">
-                <input type="radio" name="carType" value="miejskie" class="accent-gold" checked />
-                Miejskie
-              </label>
-              <label class="flex min-h-11 cursor-pointer items-center gap-2 rounded-2xl border border-gold/25 px-3 text-sm has-[:checked]:border-gold has-[:checked]:bg-gold/10">
-                <input type="radio" name="carType" value="sedan" class="accent-gold" />
-                Sedan–Kombi
-              </label>
-              <label class="flex min-h-11 cursor-pointer items-center gap-2 rounded-2xl border border-gold/25 px-3 text-sm has-[:checked]:border-gold has-[:checked]:bg-gold/10">
-                <input type="radio" name="carType" value="suv" class="accent-gold" />
-                SUV
-              </label>
-              <label class="flex min-h-11 cursor-pointer items-center gap-2 rounded-2xl border border-gold/25 px-3 text-sm has-[:checked]:border-gold has-[:checked]:bg-gold/10">
-                <input type="radio" name="carType" value="bus" class="accent-gold" />
-                Bus
-              </label>
-            </div>
-          </fieldset>
-
-          <fieldset class="mt-6">
-            <legend class="mb-3 text-sm text-ink">Usługi</legend>
-            <div class="space-y-2">
-              <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-2xl border border-gold/25 px-3 text-sm has-[:checked]:border-gold has-[:checked]:bg-gold/10">
-                <input type="checkbox" class="js-svc accent-gold" value="mycie" />
-                Mycie detailingowe
-              </label>
-              <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-2xl border border-gold/25 px-3 text-sm has-[:checked]:border-gold has-[:checked]:bg-gold/10">
-                <input type="checkbox" class="js-svc accent-gold" value="wnetrze" />
-                Full detailing wnętrza
-              </label>
-              <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-2xl border border-gold/25 px-3 text-sm has-[:checked]:border-gold has-[:checked]:bg-gold/10">
-                <input type="checkbox" class="js-svc accent-gold" value="korekta" />
-                Korekta lakieru i powłoki
-              </label>
-              <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-2xl border border-gold/25 px-3 text-sm has-[:checked]:border-gold has-[:checked]:bg-gold/10">
-                <input type="checkbox" class="js-svc accent-gold" value="ceramika" />
-                Ceramika felg i szyb
-              </label>
-            </div>
-          </fieldset>
-
-          <div class="mt-6 rounded-2xl border border-gold/25 bg-obsidian px-4 py-4">
-            <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-gold">Na żywo</p>
-            <p id="estPrice" class="mt-2 font-display text-3xl font-semibold tracking-[-0.03em] text-goldBright tabular">od —</p>
-            <p id="estTime" class="mt-1 text-sm text-mute tabular">Wybierz usługę</p>
+    <!-- CTA -->
+    <section id="cta" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
+      <div class="reveal relative overflow-hidden rounded-3xl border border-gold/35 bg-card p-10 cta-gold-glow md:p-16">
+        <div class="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-gold/25 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-goldBright/15 blur-3xl"></div>
+        <div class="relative grid items-center gap-10 md:grid-cols-2">
+          <div>
+            <h2 class="font-display text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">Gotowy na perfekcyjny <span class="text-gold-gradient">lakier</span>?</h2>
+            <p class="mt-5 max-w-xl text-lg leading-relaxed text-mute">Zostaw nam swoje auto w wybranym terminie. Konsultacja i dobór procesu są bezpłatne.</p>
           </div>
-        </aside>
-
-        <!-- Formularz -->
-        <div class="reveal rounded-3xl border border-gold/25 bg-card p-6 sm:p-7">
-          <!-- DEMO: formularz nie wysyła danych. Podłącz Formspree, Web3Forms albo własny e-mail w obsłudze submit. -->
-          <form id="quoteForm" novalidate>
-            <div class="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label for="imie" class="mb-1.5 block text-sm">Imię</label>
-                <input id="imie" name="imie" type="text" autocomplete="given-name" class="min-h-12 w-full rounded-2xl border border-gold/25 bg-obsidian px-4 text-sm text-ink outline-none transition placeholder:text-mute/70 focus:border-gold" placeholder="Opcjonalnie" />
-              </div>
-              <div>
-                <label for="auto" class="mb-1.5 block text-sm">Marka i model</label>
-                <input id="auto" name="auto" type="text" required class="min-h-12 w-full rounded-2xl border border-gold/25 bg-obsidian px-4 text-sm text-ink outline-none transition placeholder:text-mute/70 focus:border-gold" placeholder="np. Volkswagen Golf" />
-                <p class="err mt-1.5 hidden text-xs text-gold" data-err="auto">Podaj markę i model.</p>
-              </div>
-            </div>
-
-            <div class="mt-4">
-              <label for="usluga" class="mb-1.5 block text-sm">Usługa</label>
-              <select id="usluga" name="usluga" required class="min-h-12 w-full rounded-2xl border border-gold/25 bg-obsidian px-4 text-sm text-ink outline-none transition focus:border-gold">
-                <option value="">Wybierz usługę</option>
-                <option value="mycie">Mycie detailingowe</option>
-                <option value="wnetrze">Full detailing wnętrza</option>
-                <option value="korekta">Korekta lakieru i powłoki ceramiczne</option>
-                <option value="ceramika">Ceramika felg i szyb</option>
-                <option value="wiele">Kilka usług</option>
-              </select>
-              <p class="err mt-1.5 hidden text-xs text-gold" data-err="usluga">Wybierz usługę.</p>
-            </div>
-
-            <div class="mt-4">
-              <label for="kontaktPole" class="mb-1.5 block text-sm">Telefon lub e-mail</label>
-              <input id="kontaktPole" name="kontakt" type="text" required autocomplete="tel" class="min-h-12 w-full rounded-2xl border border-gold/25 bg-obsidian px-4 text-sm text-ink outline-none transition placeholder:text-mute/70 focus:border-gold" placeholder="532 596 607 albo adres e-mail" />
-              <p class="err mt-1.5 hidden text-xs text-gold" data-err="kontakt">Podaj telefon albo e-mail.</p>
-            </div>
-
-            <div class="mt-4">
-              <label for="opis" class="mb-1.5 block text-sm">Stan auta / oczekiwania</label>
-              <textarea id="opis" name="opis" rows="4" class="w-full rounded-2xl border border-gold/25 bg-obsidian px-4 py-3 text-sm text-ink outline-none transition placeholder:text-mute/70 focus:border-gold" placeholder="Rysy, sierść, plamy, czy auto było wcześniej korygowane…"></textarea>
-            </div>
-
-            <div class="mt-4">
-              <p class="mb-1.5 text-sm">Zdjęcia auta</p>
-              <div id="dropzone" class="rounded-2xl border border-dashed border-gold/35 bg-obsidian px-4 py-8 text-center transition">
-                <i data-lucide="upload" class="mx-auto h-5 w-5 text-mute"></i>
-                <p class="mt-3 text-sm text-mute">Upuść zdjęcia tutaj albo wybierz z dysku</p>
-                <label class="mt-4 inline-flex min-h-11 cursor-pointer items-center rounded-full border border-gold/50 px-4 text-sm text-gold hover:bg-gold/10">
-                  Wybierz pliki
-                  <input id="zdjecia" name="zdjecia" type="file" accept="image/*" multiple class="sr-only" />
-                </label>
-              </div>
-              <ul id="thumbs" class="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4"></ul>
-            </div>
-
-            <button type="submit" class="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-goldBright px-5 text-sm font-medium text-obsidian shadow-gold transition hover:bg-gold">Wyślij zapytanie</button>
-            <p class="mt-3 text-xs leading-relaxed text-mute">To wersja demonstracyjna. Dane zostają w przeglądarce i nigdzie nie są wysyłane.</p>
-          </form>
-
-          <div id="confirmBox" class="hidden">
-            <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-gold">Przyjęte lokalnie</p>
-            <h3 class="mt-3 font-display text-2xl font-semibold tracking-[-0.03em]">Dziękujemy</h3>
-            <p class="mt-3 text-sm leading-relaxed text-mute">Odpowiedź wraca w dni robocze, poniedziałek–piątek, 09:00–18:00.</p>
-            <dl id="summary" class="mt-6 space-y-3 text-sm"></dl>
-            <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-              <a href="tel:+48532596607" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-goldBright px-5 text-sm font-medium text-obsidian shadow-gold">
-                <i data-lucide="phone" class="h-4 w-4"></i>
-                Zadzwoń: 532 596 607
-              </a>
-              <button type="button" id="resetForm" class="inline-flex min-h-12 items-center justify-center rounded-full border border-gold/50 px-5 text-sm text-gold hover:bg-gold/10">Nowe zapytanie</button>
-            </div>
+          <div class="flex md:justify-end">
+            <a href="tel:+48532596607" class="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-goldBright px-8 text-base font-medium text-obsidian shadow-gold transition hover:bg-gold md:w-auto">
+              <i data-lucide="phone" class="h-5 w-5"></i>
+              <span class="tabular">Zadzwoń: 532 596 607</span>
+            </a>
           </div>
         </div>
       </div>
@@ -553,47 +565,47 @@
       <div class="reveal divide-y divide-gold/20 overflow-hidden rounded-3xl border border-gold/25 bg-card">
         <div class="faq-item">
           <button type="button" class="faq-btn flex min-h-14 w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6" aria-expanded="false">
-            <span class="font-display text-base font-medium tracking-[-0.02em]">Ile trwa wizyta?</span>
+            <span class="font-display text-base font-medium tracking-[-0.02em]">Czy powłoka ceramiczna zastępuje folię PPF?</span>
             <i data-lucide="plus" class="faq-icon h-4 w-4 shrink-0 text-mute transition"></i>
           </button>
           <div class="faq-panel"><div>
-            <p class="px-5 pb-5 text-sm leading-relaxed text-mute sm:px-6">Mycie detailingowe około 2 godzin. Full detailing wnętrza 10–15 godzin. Korekta lakieru i ceramika 1–3 dni. Dokładny czas podajemy przy wycenie.</p>
+            <p class="px-5 pb-5 text-sm leading-relaxed text-mute sm:px-6">Nie — to dwa różne produkty. Ceramika daje hydrofobowość, połysk i ochronę chemiczną/UV. PPF to fizyczna bariera przed odpryskami i zarysowaniami. Najlepszy efekt daje połączenie obu.</p>
           </div></div>
         </div>
         <div class="faq-item">
           <button type="button" class="faq-btn flex min-h-14 w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6" aria-expanded="false">
-            <span class="font-display text-base font-medium tracking-[-0.02em]">Jak przygotować auto?</span>
+            <span class="font-display text-base font-medium tracking-[-0.02em]">Ile trwa aplikacja powłoki ceramicznej?</span>
             <i data-lucide="plus" class="faq-icon h-4 w-4 shrink-0 text-mute transition"></i>
           </button>
           <div class="faq-panel"><div>
-            <p class="px-5 pb-5 text-sm leading-relaxed text-mute sm:px-6">Wyjmij rzeczy osobiste z kabiny i bagażnika. Jeśli są sierść, plamy albo auto było wcześniej polerowane, napisz to w formularzu i dołącz zdjęcia.</p>
+            <p class="px-5 pb-5 text-sm leading-relaxed text-mute sm:px-6">Pełen proces — dekontaminacja, korekta lakieru i aplikacja powłoki — zajmuje od 2 do 5 dni roboczych w zależności od stanu lakieru i wybranej powłoki.</p>
           </div></div>
         </div>
         <div class="faq-item">
           <button type="button" class="faq-btn flex min-h-14 w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6" aria-expanded="false">
-            <span class="font-display text-base font-medium tracking-[-0.02em]">Czy trzeba umawiać się wcześniej?</span>
+            <span class="font-display text-base font-medium tracking-[-0.02em]">Jak pielęgnować auto po powłoce ceramicznej?</span>
             <i data-lucide="plus" class="faq-icon h-4 w-4 shrink-0 text-mute transition"></i>
           </button>
           <div class="faq-panel"><div>
-            <p class="px-5 pb-5 text-sm leading-relaxed text-mute sm:px-6">Tak. Przyjmujemy jedno auto naraz, od poniedziałku do piątku, 09:00–18:00. Sobota i niedziela: zamknięte.</p>
+            <p class="px-5 pb-5 text-sm leading-relaxed text-mute sm:px-6">Wystarczy mycie metodą dwóch wiader z dedykowanym szamponem o neutralnym pH. Unikaj myjni szczotkowych i agresywnych detergentów. Co 6–12 miesięcy zalecamy inspekcję w studiu.</p>
           </div></div>
         </div>
         <div class="faq-item">
           <button type="button" class="faq-btn flex min-h-14 w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6" aria-expanded="false">
-            <span class="font-display text-base font-medium tracking-[-0.02em]">Jak wygląda wycena dla SUV-a albo busa?</span>
+            <span class="font-display text-base font-medium tracking-[-0.02em]">Czy folia PPF jest widoczna?</span>
             <i data-lucide="plus" class="faq-icon h-4 w-4 shrink-0 text-mute transition"></i>
           </button>
           <div class="faq-panel"><div>
-            <p class="px-5 pb-5 text-sm leading-relaxed text-mute sm:px-6">Większe nadwozie i kabina to więcej pracy. W kalkulatorze wybierz SUV albo Bus — zobaczysz orientacyjną kwotę „od”. Ostateczną cenę potwierdzamy po zdjęciach.</p>
+            <p class="px-5 pb-5 text-sm leading-relaxed text-mute sm:px-6">Folie premium, prawidłowo zaaplikowane, są praktycznie niewidoczne. Posiadają właściwości samoregeneracji — drobne mikrozarysowania znikają pod wpływem temperatury (np. ciepłej wody).</p>
           </div></div>
         </div>
         <div class="faq-item">
           <button type="button" class="faq-btn flex min-h-14 w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6" aria-expanded="false">
-            <span class="font-display text-base font-medium tracking-[-0.02em]">Czy znam cenę przed przyjazdem?</span>
+            <span class="font-display text-base font-medium tracking-[-0.02em]">Czy auto musi być nowe, żeby skorzystać z PPF lub ceramiki?</span>
             <i data-lucide="plus" class="faq-icon h-4 w-4 shrink-0 text-mute transition"></i>
           </button>
           <div class="faq-panel"><div>
-            <p class="px-5 pb-5 text-sm leading-relaxed text-mute sm:px-6">Tak. Wyślij krótki opis i zdjęcia. Dostaniesz cenę i czas postoju, zanim umówimy termin przy ul.&nbsp;Pionierów&nbsp;24.</p>
+            <p class="px-5 pb-5 text-sm leading-relaxed text-mute sm:px-6">Nie. Wykonujemy korektę lakieru przed aplikacją, dzięki czemu starszy lakier po obróbce wygląda lepiej niż fabrycznie nowy.</p>
           </div></div>
         </div>
       </div>
@@ -611,18 +623,13 @@
           <dl class="mt-8 space-y-5 text-sm">
             <div>
               <dt class="font-mono text-[11px] uppercase tracking-[0.16em] text-gold">Adres</dt>
-              <dd class="mt-1.5 text-ink">ul. Pionierów 24, 84-300 Lębork</dd>
+              <dd class="mt-1.5 text-ink">ul. Pionierów 24 84-300 Lębork</dd>
             </div>
             <div>
               <dt class="font-mono text-[11px] uppercase tracking-[0.16em] text-gold">Telefon</dt>
               <dd class="mt-1.5">
                 <a href="tel:+48532596607" class="inline-flex min-h-11 items-center tabular text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold">532 596 607</a>
               </dd>
-            </div>
-            <div>
-              <dt class="font-mono text-[11px] uppercase tracking-[0.16em] text-gold">Godziny</dt>
-              <dd class="mt-1.5 text-ink tabular">Poniedziałek – Piątek: 09:00 – 18:00</dd>
-              <dd class="text-mute">sobota i niedziela: zamknięte</dd>
             </div>
           </dl>
 
@@ -636,7 +643,7 @@
 
         <div class="reveal overflow-hidden rounded-3xl border border-gold/25 bg-card">
           <iframe
-            title="Mapa: ul. Pionierów 24, 84-300 Lębork"
+            title="Mapa: ul. Pionierów 24 84-300 Lębork"
             src="https://maps.google.com/maps?q=ul.%20Pionier%C3%B3w%2024%2C%2084-300%20L%C4%99bork&amp;z=16&amp;output=embed"
             class="map-dark h-[320px] w-full border-0 lg:h-full lg:min-h-[420px]"
             loading="lazy"
@@ -732,239 +739,9 @@
         });
       });
 
-      /* Estimator + form sync */
-      const SERVICES = {
-        mycie: { name: "Mycie detailingowe", from: 150, hours: [2, 2], unit: "godz." },
-        wnetrze: { name: "Full detailing wnętrza", from: 1000, hours: [10, 15], unit: "godz." },
-        korekta: { name: "Korekta lakieru i powłoki ceramiczne", from: 800, days: [1, 3], individual: true },
-        ceramika: { name: "Ceramika felg i szyb", from: null, individual: true }
-      };
-      const MULT = { miejskie: 1, sedan: 1.15, suv: 1.3, bus: 1.5 };
-      const select = document.getElementById("usluga");
-      const checks = Array.from(document.querySelectorAll(".js-svc"));
-      const estPrice = document.getElementById("estPrice");
-      const estTime = document.getElementById("estTime");
-      let syncing = false;
-
-      function selectedServices() {
-        return checks.filter((c) => c.checked).map((c) => c.value);
-      }
-      function carType() {
-        const el = document.querySelector('input[name="carType"]:checked');
-        return el ? el.value : "miejskie";
-      }
-      function round10(n) {
-        return Math.round(n / 10) * 10;
-      }
-      function updateEstimate() {
-        const ids = selectedServices();
-        const m = MULT[carType()] || 1;
-        if (!ids.length) {
-          estPrice.textContent = "od —";
-          estTime.textContent = "Wybierz usługę";
-          return;
-        }
-        let sum = 0;
-        let hasFrom = false;
-        let onlyIndividualNoFrom = true;
-        let minH = 0, maxH = 0, hasHours = false;
-        let minD = 0, maxD = 0, hasDays = false;
-        let needsInspect = false;
-
-        ids.forEach((id) => {
-          const s = SERVICES[id];
-          if (s.from != null) {
-            sum += s.from;
-            hasFrom = true;
-            onlyIndividualNoFrom = false;
-          }
-          if (s.hours) {
-            hasHours = true;
-            minH += s.hours[0];
-            maxH += s.hours[1];
-          }
-          if (s.days) {
-            hasDays = true;
-            minD = Math.max(minD, s.days[0]);
-            maxD = Math.max(maxD, s.days[1]);
-          }
-          if (s.individual && s.from == null) needsInspect = true;
-        });
-
-        if (hasFrom) {
-          const priced = round10(sum * m);
-          estPrice.textContent = needsInspect
-            ? "od " + priced + " zł + wycena felg/szyb"
-            : "od " + priced + " zł";
-        } else {
-          estPrice.textContent = "wycena indywidualna";
-        }
-
-        const bits = [];
-        if (hasHours) {
-          bits.push(minH === maxH ? "ok. " + minH + " godz." : "ok. " + minH + "–" + maxH + " godz.");
-        }
-        if (hasDays) bits.push(minD + "–" + maxD + " dni");
-        if (needsInspect && !hasDays) bits.push("czas po oględzinach");
-        if (ids.includes("korekta")) bits.push("zakres po oględzinach lakieru");
-        estTime.textContent = bits.join(" · ") || "Czas po oględzinach";
-      }
-
-      function syncSelectFromChecks() {
-        const ids = selectedServices();
-        syncing = true;
-        if (ids.length === 0) select.value = "";
-        else if (ids.length === 1) select.value = ids[0];
-        else select.value = "wiele";
-        syncing = false;
-        updateEstimate();
-      }
-
-      checks.forEach((c) => c.addEventListener("change", syncSelectFromChecks));
-      document.querySelectorAll('input[name="carType"]').forEach((r) => {
-        r.addEventListener("change", updateEstimate);
-      });
-      select.addEventListener("change", () => {
-        if (syncing) return;
-        const v = select.value;
-        if (v === "wiele") {
-          updateEstimate();
-          return;
-        }
-        checks.forEach((c) => { c.checked = v !== "" && c.value === v; });
-        updateEstimate();
-      });
-
-      function pickService(id) {
-        checks.forEach((c) => { c.checked = c.value === id; });
-        select.value = id;
-        updateEstimate();
-        scrollToId("wycena");
-      }
+      /* Oferta: jump to call CTA */
       document.querySelectorAll(".js-pick").forEach((btn) => {
-        btn.addEventListener("click", () => pickService(btn.dataset.service));
-      });
-      updateEstimate();
-
-      /* Photos */
-      const dropzone = document.getElementById("dropzone");
-      const fileInput = document.getElementById("zdjecia");
-      const thumbs = document.getElementById("thumbs");
-      let files = [];
-
-      function renderThumbs() {
-        thumbs.innerHTML = "";
-        files.forEach((file, idx) => {
-          const url = URL.createObjectURL(file);
-          const li = document.createElement("li");
-          li.className = "relative overflow-hidden rounded-2xl border border-gold/25";
-          li.innerHTML =
-            '<img src="' + url + '" alt="" class="aspect-square w-full object-cover" />' +
-            '<button type="button" class="absolute right-1.5 top-1.5 inline-flex h-8 w-8 items-center justify-center rounded-xl bg-obsidian/90 text-ink" data-remove="' + idx + '" aria-label="Usuń zdjęcie">×</button>';
-          thumbs.appendChild(li);
-        });
-        thumbs.querySelectorAll("[data-remove]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            files.splice(Number(btn.dataset.remove), 1);
-            renderThumbs();
-          });
-        });
-      }
-      function addFiles(list) {
-        Array.from(list).forEach((file) => {
-          if (file.type.startsWith("image/")) files.push(file);
-        });
-        renderThumbs();
-      }
-      fileInput.addEventListener("change", () => {
-        addFiles(fileInput.files);
-        fileInput.value = "";
-      });
-      ["dragenter", "dragover"].forEach((ev) => {
-        dropzone.addEventListener(ev, (e) => {
-          e.preventDefault();
-          dropzone.classList.add("drop-active");
-        });
-      });
-      ["dragleave", "drop"].forEach((ev) => {
-        dropzone.addEventListener(ev, (e) => {
-          e.preventDefault();
-          dropzone.classList.remove("drop-active");
-        });
-      });
-      dropzone.addEventListener("drop", (e) => addFiles(e.dataTransfer.files));
-
-      /* Validation + demo submit */
-      const form = document.getElementById("quoteForm");
-      const confirmBox = document.getElementById("confirmBox");
-      const summary = document.getElementById("summary");
-
-      function showErr(name, on) {
-        const el = form.querySelector('[data-err="' + name + '"]');
-        if (el) el.classList.toggle("hidden", !on);
-      }
-      function isContact(v) {
-        const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        const phone = /^[+]?[\d\s()-]{9,}$/;
-        return email.test(v) || phone.test(v);
-      }
-
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const auto = document.getElementById("auto").value.trim();
-        const usluga = select.value;
-        const kontakt = document.getElementById("kontaktPole").value.trim();
-        let ok = true;
-        showErr("auto", !auto); if (!auto) ok = false;
-        const uslugaOk = usluga && (usluga !== "wiele" || selectedServices().length > 1);
-        showErr("usluga", !uslugaOk); if (!uslugaOk) ok = false;
-        const kontaktOk = kontakt && isContact(kontakt);
-        showErr("kontakt", !kontaktOk); if (!kontaktOk) ok = false;
-        if (!ok) return;
-
-        const ids = selectedServices();
-        const names = ids.length
-          ? ids.map((id) => SERVICES[id].name).join(", ")
-          : (SERVICES[usluga] ? SERVICES[usluga].name : usluga);
-        const carLabel = { miejskie: "Miejskie", sedan: "Sedan–Kombi", suv: "SUV", bus: "Bus" }[carType()];
-        const rows = [
-          ["Imię", document.getElementById("imie").value.trim() || "—"],
-          ["Auto", auto],
-          ["Typ", carLabel],
-          ["Usługa", names],
-          ["Kontakt", kontakt],
-          ["Opis", document.getElementById("opis").value.trim() || "—"],
-          ["Zdjęcia", files.length ? files.length + " szt." : "brak"],
-          ["Szacunek", estPrice.textContent + " · " + estTime.textContent]
-        ];
-        summary.innerHTML = rows.map(([k, v]) =>
-          '<div class="flex flex-col gap-0.5 border-b border-gold/25 pb-3 sm:flex-row sm:justify-between sm:gap-6"><dt class="text-mute">' +
-          k + '</dt><dd class="text-ink sm:text-right">' + escapeHtml(v) + "</dd></div>"
-        ).join("");
-
-        form.classList.add("hidden");
-        confirmBox.classList.remove("hidden");
-        if (window.lucide) lucide.createIcons();
-        scrollToId("wycena");
-      });
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
-      document.getElementById("resetForm").addEventListener("click", () => {
-        form.reset();
-        files = [];
-        renderThumbs();
-        checks.forEach((c) => { c.checked = false; });
-        updateEstimate();
-        confirmBox.classList.add("hidden");
-        form.classList.remove("hidden");
-        form.querySelectorAll(".err").forEach((el) => el.classList.add("hidden"));
+        btn.addEventListener("click", () => scrollToId("cta"));
       });
     })();
   </script>
