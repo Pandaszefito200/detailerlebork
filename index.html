@@ -39,6 +39,18 @@
     };
   </script>
   <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script>
+    (function () {
+      try {
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("js-anim");
+          window.setTimeout(function () {
+            if (!window.__animReady) document.documentElement.classList.remove("js-anim");
+          }, 3000);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
       --bg: #050505;
@@ -59,16 +71,88 @@
     .font-display { font-family: Oswald, Inter, sans-serif; }
     .tabular { font-variant-numeric: tabular-nums; }
     .hairline { border-color: var(--line); }
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 80;
+      width: 100%;
+      height: 2px;
+      pointer-events: none;
+      background: var(--gold-bright);
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+      will-change: transform;
     }
-    .reveal.in {
+    html.js-anim .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      filter: blur(8px);
+      will-change: opacity, transform, filter;
+      transition:
+        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html.js-anim .reveal.is-visible {
       opacity: 1;
       transform: none;
+      filter: none;
+      will-change: auto;
     }
-    .hero-in {
+    html.js-anim .reveal-h2 {
+      opacity: 0;
+      transform: translateY(0.55em);
+      filter: blur(4px);
+      clip-path: inset(110% -0.2em -0.5em -0.2em);
+      will-change: opacity, transform, filter, clip-path;
+      transition:
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        clip-path 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html.js-anim .reveal-h2.is-visible {
+      opacity: 1;
+      transform: none;
+      filter: none;
+      clip-path: inset(-0.35em -0.2em -0.5em -0.2em);
+      will-change: auto;
+    }
+    .js-sep { position: relative; }
+    html.js-anim .js-sep {
+      border-top-color: transparent;
+      border-bottom-color: transparent;
+    }
+    html.js-anim .js-sep::before,
+    html.js-anim .js-sep::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      pointer-events: none;
+      background: rgb(201 168 76 / 0.25);
+      transform: scaleX(0);
+      transform-origin: 50% 50%;
+      will-change: transform;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html.js-anim .js-sep::before { top: 0; }
+    html.js-anim .js-sep::after { bottom: 0; }
+    html.js-anim .js-sep.is-visible::before,
+    html.js-anim .js-sep.is-visible::after {
+      transform: scaleX(1);
+      filter: none;
+      will-change: auto;
+    }
+    html.js-anim .js-sep-top::before {
+      background: rgb(201 168 76 / 0.40);
+    }
+    html.js-anim .js-sep-top::after {
+      content: none;
+    }
+    html.js-anim .hero-in {
       opacity: 0;
       transform: translateY(18px);
       animation: heroFade 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -137,11 +221,15 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .reveal, .reveal.in, .hero-in {
+      .scroll-progress { display: none; }
+      .reveal, .reveal.is-visible, .reveal-h2, .reveal-h2.is-visible, .hero-in {
         opacity: 1;
         transform: none;
+        filter: none;
+        clip-path: none;
         transition: none;
         animation: none;
+        will-change: auto;
       }
       .hero-photo { transform: scaleX(-1) !important; }
       .faq-panel, .faq-icon { transition: none; }
@@ -149,6 +237,7 @@
   </style>
 </head>
 <body class="bg-obsidian text-ink antialiased">
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
   <a href="#tresc" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-goldBright focus:px-4 focus:py-2 focus:text-obsidian">Przejdź do treści</a>
 
   <!-- NAV -->
@@ -235,7 +324,7 @@
     <section id="standard" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
       <div class="reveal mb-10 max-w-2xl">
         <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">Standard studia</p>
-        <h2 class="mt-3 font-display text-3xl font-semibold uppercase tracking-[0.04em] sm:text-4xl">Jak pracujemy przy Pionierów&nbsp;24</h2>
+        <h2 class="reveal-h2 mt-3 font-display text-3xl font-semibold uppercase tracking-[0.04em] sm:text-4xl">Jak pracujemy przy Pionierów&nbsp;24</h2>
       </div>
 
       <div class="grid gap-3 md:grid-cols-6 md:grid-rows-[auto_auto]">
@@ -329,7 +418,7 @@
       <div class="reveal mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">Oferta</p>
-          <h2 class="mt-3 font-display text-3xl font-semibold uppercase tracking-[0.04em] sm:text-4xl">Cennik</h2>
+          <h2 class="reveal-h2 mt-3 font-display text-3xl font-semibold uppercase tracking-[0.04em] sm:text-4xl">Cennik</h2>
         </div>
         <p class="max-w-sm text-sm leading-relaxed text-mute">Kwoty „od”. Ostateczna cena zależy od wielkości auta i stanu lakieru albo wnętrza.</p>
       </div>
@@ -397,7 +486,7 @@
     <section id="proces" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
       <div class="reveal mb-12 max-w-3xl">
         <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">Proces</p>
-        <h2 class="mt-3 font-display text-3xl font-semibold uppercase tracking-[0.04em] sm:text-4xl lg:text-5xl">Cztery kroki do <span class="text-gold-gradient">perfekcji</span></h2>
+        <h2 class="reveal-h2 mt-3 font-display text-3xl font-semibold uppercase tracking-[0.04em] sm:text-4xl lg:text-5xl">Cztery kroki do <span class="text-gold-gradient">perfekcji</span></h2>
       </div>
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <article class="reveal relative overflow-hidden rounded-2xl border border-gold/35 bg-card p-6">
@@ -436,7 +525,7 @@
     </section>
 
     <!-- STATS -->
-    <section aria-label="Statystyki studia" class="border-y border-gold/25 bg-card/60">
+    <section aria-label="Statystyki studia" class="js-sep border-y border-gold/25 bg-card/60">
       <div class="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 py-14 sm:px-6 lg:grid-cols-4 lg:gap-10 lg:py-20">
         <div class="reveal text-center">
           <p class="js-stat font-display text-5xl font-extrabold tabular text-gold-gradient md:text-6xl">5+</p>
@@ -458,12 +547,12 @@
     </section>
 
     <!-- OPINIE -->
-    <section id="opinie" class="border-y border-gold/25 bg-card">
+    <section id="opinie" class="js-sep border-y border-gold/25 bg-card">
       <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
         <div class="reveal mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p class="font-mono text-[11px] uppercase tracking-[0.25em] text-gold">Opinie</p>
-            <h2 class="mt-3 font-display text-3xl font-semibold uppercase tracking-[0.04em] sm:text-4xl lg:text-5xl">4,9 ★ na <span class="text-gold-gradient">Google Maps</span></h2>
+            <h2 class="reveal-h2 mt-3 font-display text-3xl font-semibold uppercase tracking-[0.04em] sm:text-4xl lg:text-5xl">4,9 ★ na <span class="text-gold-gradient">Google Maps</span></h2>
           </div>
           <a
             href="https://www.google.com/maps/search/?api=1&amp;query=Detailer+L%C4%99bork+Auto+Detailing+ul.+Pionier%C3%B3w+24+84-300+L%C4%99bork"
@@ -590,7 +679,7 @@
     <section id="faq" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
       <div class="reveal mb-10 max-w-2xl">
         <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-gold">FAQ</p>
-        <h2 class="mt-3 font-display text-3xl font-semibold uppercase tracking-[0.04em] sm:text-4xl">Zanim przyjedziesz</h2>
+        <h2 class="reveal-h2 mt-3 font-display text-3xl font-semibold uppercase tracking-[0.04em] sm:text-4xl">Zanim przyjedziesz</h2>
       </div>
       <div class="reveal divide-y divide-gold/20 overflow-hidden rounded-3xl border border-gold/25 bg-card">
         <div class="faq-item">
@@ -647,7 +736,7 @@
 
       <div class="grid gap-4 lg:grid-cols-[0.9fr_1.1fr] lg:items-stretch">
         <div class="reveal flex h-full flex-col justify-center rounded-3xl border border-gold/25 bg-card p-6 sm:p-7">
-          <h2 class="font-display text-lg font-semibold tracking-[-0.02em]">Detailer Lębork</h2>
+          <h2 class="reveal-h2 font-display text-lg font-semibold tracking-[-0.02em]">Detailer Lębork</h2>
           <p class="mt-1 text-sm text-mute">Auto Detailing &amp; Kosmetyka Samochodowa</p>
 
           <dl class="mt-8 space-y-5 text-sm">
@@ -689,7 +778,7 @@
       <div class="reveal relative overflow-hidden rounded-3xl border border-gold/35 bg-card p-10 md:p-16">
         <div class="relative grid items-center gap-10 md:grid-cols-2">
           <div>
-            <h2 class="font-display text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">Gotowy na perfekcyjny <span class="text-gold">lakier</span>?</h2>
+            <h2 class="reveal-h2 font-display text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">Gotowy na perfekcyjny <span class="text-gold">lakier</span>?</h2>
             <p class="mt-5 max-w-xl text-lg leading-relaxed text-mute">Zostaw nam swoje auto w wybranym terminie. Konsultacja i dobór procesu są bezpłatne.</p>
           </div>
           <div class="flex md:justify-end">
@@ -703,7 +792,7 @@
     </section>
   </main>
 
-  <footer class="border-t border-gold/40">
+  <footer class="js-sep js-sep-top border-t border-gold/40">
     <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-mute sm:flex-row sm:items-center sm:justify-between sm:px-6">
       <div class="flex items-center gap-3">
         <img src="logo.png" alt="" width="840" height="312" class="h-7 w-auto" />
@@ -716,15 +805,46 @@
   <script>
     (function () {
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.__animReady = true;
       if (window.lucide) lucide.createIcons();
 
-      /* Nav: darker translucent + blur + hairline on scroll */
       const header = document.getElementById("siteHeader");
-      function syncHeader() {
-        if (header) header.classList.toggle("is-scrolled", window.scrollY > 12);
+      const progress = document.getElementById("scrollProgress");
+      const heroPhoto = document.querySelector(".hero-photo");
+      const smallScreen = window.matchMedia("(max-width: 768px)").matches;
+      const weakScreen = (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4)
+        || (navigator.connection && navigator.connection.saveData);
+      const parallaxOn = !!(heroPhoto && !reduceMotion && !smallScreen && !weakScreen);
+
+      function syncProgress() {
+        if (!progress || reduceMotion) return;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const p = max > 0 ? window.scrollY / max : 0;
+        progress.style.transform = "scaleX(" + Math.min(1, Math.max(0, p)) + ")";
       }
-      window.addEventListener("scroll", syncHeader, { passive: true });
+      function syncHeader() {
+        if (header) header.classList.toggle("is-scrolled", window.scrollY > 40);
+      }
+      function syncParallax() {
+        if (!parallaxOn) return;
+        heroPhoto.style.transform = "translate3d(0," + (window.scrollY * 0.14) + "px,0) scaleX(-1) scale(1.08)";
+      }
+
+      let ticking = false;
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+          syncProgress();
+          syncHeader();
+          syncParallax();
+          ticking = false;
+        });
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      syncProgress();
       syncHeader();
+      syncParallax();
 
       /* Stats: count from 0, keep + and % */
       function parseStat(text) {
@@ -738,6 +858,8 @@
         return parsed.prefix + num + parsed.suffix;
       }
       function animateStat(el) {
+        if (el.dataset.counted === "1") return;
+        el.dataset.counted = "1";
         const parsed = parseStat(el.textContent);
         if (!parsed) return;
         const dur = 1100;
@@ -752,50 +874,77 @@
         requestAnimationFrame(frame);
       }
       function playStats(scope) {
-        scope.querySelectorAll(".js-stat").forEach(animateStat);
+        if (reduceMotion) return;
+        const nodes = scope.classList && scope.classList.contains("js-stat")
+          ? [scope]
+          : scope.querySelectorAll(".js-stat");
+        nodes.forEach(animateStat);
       }
 
-      /* Reveal on scroll; grid cards stagger 85ms; unobserve once */
-      const reveals = document.querySelectorAll(".reveal");
-      if (reduceMotion || !("IntersectionObserver" in window)) {
-        reveals.forEach((el) => {
-          el.classList.add("in");
+      function stripMotionHints(el) {
+        el.style.filter = "none";
+        el.style.willChange = "auto";
+        el.style.clipPath = "none";
+      }
+      function markVisible(el, delayMs) {
+        if (el.classList.contains("is-visible")) return;
+        if (delayMs) el.style.transitionDelay = delayMs + "ms";
+        el.classList.add("is-visible");
+        playStats(el);
+        el.addEventListener("transitionend", function onEnd(ev) {
+          if (ev.target !== el) return;
+          stripMotionHints(el);
         });
+        const innerH2 = el.querySelector && el.querySelector("h2.reveal-h2");
+        if (innerH2) markVisible(innerH2);
+      }
+
+      const targets = document.querySelectorAll(".reveal, .reveal-h2, .js-sep");
+      function revealAll() {
+        targets.forEach(function (el) { markVisible(el); });
+        document.querySelectorAll(".hero-in").forEach(function (el) {
+          el.style.opacity = "1";
+          el.style.transform = "none";
+          el.style.animation = "none";
+        });
+      }
+
+      if (reduceMotion || !("IntersectionObserver" in window)) {
+        document.documentElement.classList.remove("js-anim");
+        revealAll();
       } else {
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
             if (!entry.isIntersecting) return;
             const el = entry.target;
-            const group = el.parentElement
-              ? Array.from(el.parentElement.children).filter((c) => c.classList.contains("reveal"))
-              : [];
-            const i = group.indexOf(el);
-            if (group.length > 1 && i >= 0) el.style.transitionDelay = (i * 85) + "ms";
-            el.classList.add("in");
-            playStats(el);
+            if (el.classList.contains("reveal")) {
+              const group = el.parentElement
+                ? Array.from(el.parentElement.children).filter(function (c) {
+                    return c.classList.contains("reveal");
+                  })
+                : [];
+              const i = group.indexOf(el);
+              if (group.length > 1 && i >= 0) el.style.transitionDelay = (i * 85) + "ms";
+            }
+            markVisible(el);
             io.unobserve(el);
           });
-        }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
-        reveals.forEach((el) => io.observe(el));
-      }
-
-      /* Light hero parallax via rAF; skip small/weak screens */
-      const heroPhoto = document.querySelector(".hero-photo");
-      const smallScreen = window.matchMedia("(max-width: 768px)").matches;
-      const weakScreen = (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4)
-        || (navigator.connection && navigator.connection.saveData);
-      if (heroPhoto && !reduceMotion && !smallScreen && !weakScreen) {
-        let ticking = false;
-        function onParallax() {
-          if (ticking) return;
-          ticking = true;
-          requestAnimationFrame(() => {
-            heroPhoto.style.transform = "translate3d(0," + (window.scrollY * 0.14) + "px,0) scaleX(-1) scale(1.08)";
-            ticking = false;
+        }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+        targets.forEach(function (el) { io.observe(el); });
+        function unstickInView() {
+          document.querySelectorAll(".reveal:not(.is-visible), .reveal-h2:not(.is-visible), .js-sep:not(.is-visible)").forEach(function (el) {
+            const r = el.getBoundingClientRect();
+            if (r.bottom > 0 && r.top < window.innerHeight) markVisible(el);
+          });
+          document.querySelectorAll(".hero-in").forEach(function (el) {
+            if (getComputedStyle(el).opacity === "0") {
+              el.style.opacity = "1";
+              el.style.transform = "none";
+              el.style.filter = "none";
+            }
           });
         }
-        window.addEventListener("scroll", onParallax, { passive: true });
-        onParallax();
+        window.setTimeout(unstickInView, 1200);
       }
 
       /* Mobile menu */
