@@ -61,12 +61,49 @@
     .hairline { border-color: var(--line); }
     .reveal {
       opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.45s ease, transform 0.45s ease;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal.in {
       opacity: 1;
       transform: none;
+    }
+    .hero-in {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: heroFade 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: calc(var(--i, 0) * 80ms);
+    }
+    @keyframes heroFade {
+      to { opacity: 1; transform: none; }
+    }
+    .site-header {
+      background: transparent;
+      border-bottom: 1px solid transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, backdrop-filter 0.35s ease;
+    }
+    .site-header.is-scrolled {
+      background: rgba(5, 5, 5, 0.82);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.28);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .btn-gold {
+      background: #E8C547;
+      color: #050505;
+      box-shadow: none;
+      transition: background-color 0.22s ease, filter 0.22s ease;
+    }
+    .btn-gold:hover {
+      background: #C9A84C;
+      filter: brightness(1.03);
+      box-shadow: none;
+    }
+    .hero-photo {
+      will-change: transform;
+      transform-origin: 78% center;
     }
     .map-dark {
       filter: grayscale(1) invert(0.92) contrast(0.95) brightness(0.72) sepia(0.18);
@@ -87,8 +124,8 @@
     ::selection { background: rgba(232,197,71,0.28); color: #050505; }
     .hero-scrim {
       background:
-        linear-gradient(90deg, rgba(5,5,5,0.92) 0%, rgba(5,5,5,0.62) 42%, rgba(5,5,5,0.28) 68%, rgba(5,5,5,0.45) 100%),
-        linear-gradient(180deg, rgba(5,5,5,0.55) 0%, rgba(5,5,5,0.12) 38%, rgba(5,5,5,0.78) 100%);
+        linear-gradient(90deg, rgba(5,5,5,0.97) 0%, rgba(5,5,5,0.84) 28%, rgba(5,5,5,0.5) 52%, rgba(5,5,5,0.18) 76%, rgba(5,5,5,0.38) 100%),
+        linear-gradient(180deg, rgba(5,5,5,0.48) 0%, rgba(5,5,5,0.06) 28%, rgba(5,5,5,0.42) 62%, rgba(5,5,5,0.94) 100%);
     }
     .text-gold-gradient {
       background: linear-gradient(90deg, #E8C547, #C9A84C);
@@ -101,11 +138,13 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .reveal, .reveal.in {
+      .reveal, .reveal.in, .hero-in {
         opacity: 1;
         transform: none;
         transition: none;
+        animation: none;
       }
+      .hero-photo { transform: none !important; }
       .faq-panel, .faq-icon { transition: none; }
     }
   </style>
@@ -114,15 +153,15 @@
   <a href="#tresc" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-goldBright focus:px-4 focus:py-2 focus:text-obsidian">Przejdź do treści</a>
 
   <!-- NAV -->
-  <header class="sticky top-0 z-50 border-b border-gold/40 bg-obsidian/85 shadow-nav backdrop-blur-xl">
-    <nav class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6" aria-label="Główne">
-      <a href="#gora" class="flex min-h-11 shrink-0 items-center rounded-xl px-1 py-1">
+  <header id="siteHeader" class="site-header sticky top-0 z-50 overflow-visible">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6" aria-label="Główne">
+      <a href="#gora" class="flex min-h-11 shrink-0 items-center overflow-visible rounded-xl px-1 py-0.5">
         <img
           src="logo.png"
           alt="Detailer Lębork"
           width="840"
           height="312"
-          class="h-9 w-auto sm:h-10"
+          class="h-8 w-auto object-contain object-left sm:h-9"
         />
       </a>
 
@@ -136,7 +175,7 @@
       </div>
 
       <div class="flex items-center gap-2">
-        <a href="#cta" class="hidden min-h-11 items-center rounded-full bg-goldBright px-4 text-sm font-medium text-obsidian shadow-gold transition hover:bg-gold sm:inline-flex">Darmowa wycena</a>
+        <a href="#kontakt" class="btn-gold hidden min-h-11 items-center rounded-full px-4 text-sm font-medium sm:inline-flex">Umów wizytę</a>
         <button id="menuBtn" type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold/35 text-ink transition hover:bg-gold/10 lg:hidden" aria-expanded="false" aria-controls="mobileMenu" aria-label="Otwórz menu">
           <i data-lucide="menu" class="h-5 w-5" id="menuIconOpen"></i>
           <i data-lucide="x" class="hidden h-5 w-5" id="menuIconClose"></i>
@@ -152,41 +191,41 @@
         <a href="#opinie" class="mobile-link min-h-12 rounded-xl px-3 py-3 text-base text-ink hover:bg-gold/10 hover:text-gold">Opinie</a>
         <a href="#faq" class="mobile-link min-h-12 rounded-xl px-3 py-3 text-base text-ink hover:bg-gold/10 hover:text-gold">FAQ</a>
         <a href="#kontakt" class="mobile-link min-h-12 rounded-xl px-3 py-3 text-base text-ink hover:bg-gold/10 hover:text-gold">Kontakt</a>
-        <a href="#cta" class="mobile-link mt-2 inline-flex min-h-12 items-center justify-center rounded-full bg-goldBright px-4 text-sm font-medium text-obsidian">Darmowa wycena</a>
+        <a href="#kontakt" class="btn-gold mobile-link mt-2 inline-flex min-h-12 items-center justify-center rounded-full px-4 text-sm font-medium">Umów wizytę</a>
       </div>
     </div>
   </header>
 
   <main id="tresc">
     <!-- HERO -->
-    <section id="gora" class="relative isolate min-h-[78vh] overflow-hidden">
+    <section id="gora" class="relative isolate min-h-[62vh] overflow-hidden lg:min-h-[68vh]">
       <!-- ZDJĘCIE: białe Porsche 911 w ciemnej myjni (Pexels 6872154) -->
       <img
         src="hero.jpg"
         alt="Białe Porsche 911 w ciemnej myjni detailingowej"
-        class="absolute inset-0 h-full w-full object-cover object-center"
+        class="hero-photo absolute inset-0 h-full w-full object-cover object-[78%_center]"
         width="1600"
         height="1067"
       />
       <div class="hero-scrim absolute inset-0" aria-hidden="true"></div>
-      <div class="relative z-10 mx-auto flex min-h-[78vh] max-w-6xl flex-col justify-end px-4 pb-16 pt-20 sm:px-6 lg:pb-24 lg:pt-28">
-        <div class="reveal max-w-3xl">
-          <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-gold/45 bg-obsidian/55 px-3 py-1.5 font-mono text-[11px] tracking-wide text-gold tabular">
+      <div class="relative z-10 mx-auto flex min-h-[62vh] max-w-6xl flex-col justify-center px-4 pb-12 pt-16 sm:px-6 lg:min-h-[68vh] lg:pb-16 lg:pt-20">
+        <div class="max-w-3xl">
+          <p class="hero-in mb-5 inline-flex items-center gap-2 rounded-full border border-goldBright/70 bg-obsidian/65 px-4 py-2 font-mono text-xs tracking-wide text-goldBright tabular sm:text-sm" style="--i:0">
             ul.&nbsp;Pionierów&nbsp;24, Lębork
           </p>
-          <h1 class="font-display text-[2.35rem] font-semibold uppercase leading-[0.98] tracking-[-0.02em] text-ink sm:text-6xl lg:text-[4.35rem]">
-            Lakier, wnętrze, felgi.<br /><span class="text-goldBright">Jedno auto naraz.</span>
+          <h1 class="font-display overflow-visible text-[2.35rem] font-semibold uppercase leading-[1.08] tracking-[-0.02em] text-ink sm:text-6xl lg:text-[4.35rem]">
+            <span class="hero-in block" style="--i:1">Lakier, wnętrze, felgi.</span>
+            <span class="hero-in block text-goldBright" style="--i:2">Efekt jak z salonu.</span>
           </h1>
-          <p class="mt-6 max-w-xl text-base leading-relaxed text-ink/80 sm:text-lg">
-            Auto Detailing &amp; Kosmetyka Samochodowa w Lęborku, ul.&nbsp;Pionierów&nbsp;24. Wyślij zdjęcia — dostaniesz cenę i czas postoju, zanim przyjedziesz.
+          <p class="hero-in mt-6 max-w-xl text-base leading-relaxed text-ink/80 sm:text-lg" style="--i:3">
+            Auto Detailing &amp; Kosmetyka Samochodowa w Lęborku. Indywidualny dobór zabiegów i wycena telefoniczna lub na miejscu.
           </p>
-          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <a href="#cta" class="inline-flex min-h-12 items-center justify-center rounded-full bg-goldBright px-6 text-sm font-medium text-obsidian shadow-gold transition hover:bg-gold">Darmowa wycena</a>
-            <a href="#oferta" class="inline-flex min-h-12 items-center justify-center rounded-full border border-gold/50 bg-obsidian/40 px-6 text-sm font-medium text-ink transition hover:border-gold hover:bg-gold/10">Zobacz ofertę</a>
-            <a href="tel:+48532596607" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-4 text-sm text-gold transition hover:text-goldBright">
+          <div class="hero-in mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style="--i:4">
+            <a href="tel:+48532596607" class="btn-gold inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-medium">
               <i data-lucide="phone" class="h-4 w-4"></i>
-              <span class="tabular">532 596 607</span>
+              <span class="tabular">Zadzwoń: 532 596 607</span>
             </a>
+            <a href="#oferta" class="inline-flex min-h-12 items-center justify-center rounded-full border border-gold/50 bg-obsidian/40 px-6 text-sm font-medium text-ink transition hover:border-gold hover:bg-gold/10">Zobacz ofertę</a>
           </div>
         </div>
       </div>
@@ -389,19 +428,19 @@
     <section aria-label="Statystyki studia" class="border-y border-gold/25 bg-card/60">
       <div class="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 py-14 sm:px-6 lg:grid-cols-4 lg:gap-10 lg:py-20">
         <div class="reveal text-center">
-          <p class="font-display text-5xl font-extrabold tabular text-gold-gradient md:text-6xl">5+</p>
+          <p class="js-stat font-display text-5xl font-extrabold tabular text-gold-gradient md:text-6xl">5+</p>
           <p class="mt-3 text-sm uppercase tracking-[0.18em] text-mute">lat doświadczenia</p>
         </div>
         <div class="reveal text-center">
-          <p class="font-display text-5xl font-extrabold tabular text-gold-gradient md:text-6xl">1200+</p>
+          <p class="js-stat font-display text-5xl font-extrabold tabular text-gold-gradient md:text-6xl">1200+</p>
           <p class="mt-3 text-sm uppercase tracking-[0.18em] text-mute">zabezpieczonych aut</p>
         </div>
         <div class="reveal text-center">
-          <p class="font-display text-5xl font-extrabold tabular text-gold-gradient md:text-6xl">62</p>
+          <p class="js-stat font-display text-5xl font-extrabold tabular text-gold-gradient md:text-6xl">62</p>
           <p class="mt-3 text-sm uppercase tracking-[0.18em] text-mute">opinii 5★ Google</p>
         </div>
         <div class="reveal text-center">
-          <p class="font-display text-5xl font-extrabold tabular text-gold-gradient md:text-6xl">100%</p>
+          <p class="js-stat font-display text-5xl font-extrabold tabular text-gold-gradient md:text-6xl">100%</p>
           <p class="mt-3 text-sm uppercase tracking-[0.18em] text-mute">polecają nas</p>
         </div>
       </div>
@@ -670,20 +709,84 @@
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (window.lucide) lucide.createIcons();
 
-      /* Reveal */
+      /* Nav: darker translucent + blur + hairline on scroll */
+      const header = document.getElementById("siteHeader");
+      function syncHeader() {
+        if (header) header.classList.toggle("is-scrolled", window.scrollY > 12);
+      }
+      window.addEventListener("scroll", syncHeader, { passive: true });
+      syncHeader();
+
+      /* Stats: count from 0, keep + and % */
+      function parseStat(text) {
+        const m = String(text).trim().match(/^(.*?)(\d+(?:[.,]\d+)?)(.*)$/);
+        if (!m) return null;
+        return { prefix: m[1], value: parseFloat(m[2].replace(",", ".")), raw: m[2], suffix: m[3] };
+      }
+      function formatStat(n, parsed) {
+        const decimals = (parsed.raw.split(/[.,]/)[1] || "").length;
+        const num = decimals ? n.toFixed(decimals) : String(Math.round(n));
+        return parsed.prefix + num + parsed.suffix;
+      }
+      function animateStat(el) {
+        const parsed = parseStat(el.textContent);
+        if (!parsed) return;
+        const dur = 1100;
+        const start = performance.now();
+        function frame(now) {
+          const t = Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = formatStat(parsed.value * eased, parsed);
+          if (t < 1) requestAnimationFrame(frame);
+          else el.textContent = parsed.prefix + parsed.raw + parsed.suffix;
+        }
+        requestAnimationFrame(frame);
+      }
+      function playStats(scope) {
+        scope.querySelectorAll(".js-stat").forEach(animateStat);
+      }
+
+      /* Reveal on scroll; grid cards stagger 85ms; unobserve once */
       const reveals = document.querySelectorAll(".reveal");
       if (reduceMotion || !("IntersectionObserver" in window)) {
-        reveals.forEach((el) => el.classList.add("in"));
+        reveals.forEach((el) => {
+          el.classList.add("in");
+        });
       } else {
         const io = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("in");
-              io.unobserve(entry.target);
-            }
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const group = el.parentElement
+              ? Array.from(el.parentElement.children).filter((c) => c.classList.contains("reveal"))
+              : [];
+            const i = group.indexOf(el);
+            if (group.length > 1 && i >= 0) el.style.transitionDelay = (i * 85) + "ms";
+            el.classList.add("in");
+            playStats(el);
+            io.unobserve(el);
           });
         }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
         reveals.forEach((el) => io.observe(el));
+      }
+
+      /* Light hero parallax via rAF; skip small/weak screens */
+      const heroPhoto = document.querySelector(".hero-photo");
+      const smallScreen = window.matchMedia("(max-width: 768px)").matches;
+      const weakScreen = (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 4)
+        || (navigator.connection && navigator.connection.saveData);
+      if (heroPhoto && !reduceMotion && !smallScreen && !weakScreen) {
+        let ticking = false;
+        function onParallax() {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(() => {
+            heroPhoto.style.transform = "translate3d(0," + (window.scrollY * 0.14) + "px,0) scale(1.08)";
+            ticking = false;
+          });
+        }
+        window.addEventListener("scroll", onParallax, { passive: true });
+        onParallax();
       }
 
       /* Mobile menu */
